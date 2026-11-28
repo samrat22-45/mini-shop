@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A demo online shop with a working shopping cart and a checkout preview. No real products or payments.">
+  <title>Corner Desk Store - Demo Shop</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <p class="brand">Corner Desk Store</p>
+      <a class="cart-link" href="#cart">Cart <span id="cart-count" class="badge">0</span><span class="visually-hidden"> items</span></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="shop" aria-labelledby="shop-title">
+      <h1 id="shop-title">Shop</h1>
+      <p class="intro">A practice shop with made-up products. Add items, change quantities and preview your checkout.</p>
+
+      <div id="filters" class="filters" role="group" aria-label="Filter products by category"></div>
+      <ul id="products" class="products"></ul>
+    </section>
+
+    <section id="cart" class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your cart</h2>
+
+      <div id="cart-empty" class="cart-empty">
+        <p>Your cart is empty. Pick something from the shop above and it will show up here.</p>
+        <a class="btn btn-ghost" href="#shop">Browse products</a>
+      </div>
+
+      <div id="cart-content" hidden>
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Quantity</th>
+              <th scope="col" class="num">Total</th>
+              <th scope="col"><span class="visually-hidden">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+
+        <div class="summary">
+          <p id="delivery-hint" class="delivery-hint"></p>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+            <div><dt>Delivery</dt><dd id="delivery"></dd></div>
+            <div class="grand"><dt>Total</dt><dd id="total"></dd></div>
+          </dl>
+          <div class="summary-actions">
+            <button type="button" id="clear-cart" class="btn btn-ghost">Clear cart</button>
+            <button type="button" id="checkout-btn" class="btn">Checkout preview</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Demo project. All products are made up and no payment is ever taken.</p>
+  </footer>
+
+  <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <dialog id="checkout" aria-labelledby="checkout-title">
+    <div class="dialog-box">
+      <div id="checkout-review">
+        <h2 id="checkout-title">Checkout preview</h2>
+        <p class="demo-banner"><strong>Demonstration only.</strong> No payment is taken and no card details are needed.</p>
+        <ul id="order-list" class="order-list"></ul>
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd id="order-subtotal"></dd></div>
+          <div><dt>Delivery</dt><dd id="order-delivery"></dd></div>
+          <div class="grand"><dt>Total</dt><dd id="order-total"></dd></div>
+        </dl>
+        <div class="dialog-actions">
+          <button type="button" id="back-btn" class="btn btn-ghost">Back to cart</button>
+          <button type="button" id="confirm-btn" class="btn">Confirm demo order</button>
+        </div>
+      </div>
+
+      <div id="checkout-done" hidden>
+        <h2>Demo order placed</h2>
+        <p>Thank you for trying the demo. Nothing was charged and no order was sent.</p>
+        <div class="dialog-actions">
+          <button type="button" id="done-btn" class="btn">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
